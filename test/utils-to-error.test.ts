@@ -84,3 +84,13 @@ test('toError - function name getter throws', () => {
   expect(toError(hostile)).toBeInstanceOf(Error)
   expect(toError(hostile).message).toBe('')
 })
+
+test('toError - proxy trap throws', () => {
+  const hostile = new Proxy({}, {
+    get () {
+      throw new Error('proxy boom')
+    },
+  })
+  expect(toError(hostile)).toBeInstanceOf(Error)
+  expect(toError(hostile).message).toBe('')
+})

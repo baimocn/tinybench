@@ -476,7 +476,11 @@ test.each([
 
   await expect(bench.run()).resolves.toBeDefined()
 
-  expect(bench.getTask('hostile')?.result.state).toBe('errored')
+  const hostileResult = bench.getTask('hostile')?.result
+  expect(hostileResult?.state).toBe('errored')
+  if (hostileResult?.state === 'errored') {
+    expect(hostileResult.error).toBeInstanceOf(Error)
+  }
   expect(bench.getTask('second')?.result.state).toBe('completed')
   expect(completed).toBe(true)
 })

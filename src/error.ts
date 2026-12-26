@@ -58,8 +58,6 @@ export const toError = (value: unknown): Error => {
       // eslint-disable-next-line no-fallthrough
       case 'undefined':
         return new Error()
-      case 'string':
-        return new Error(value)
       default:
         return new Error(String(value))
     }
